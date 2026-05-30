@@ -5,11 +5,12 @@ TagManager:
   serializedVersion: 3
   tags:
   - box
+  - car
   layers:
   - Default
   - TransparentFX
   - Ignore Raycast
-  - 
+  - car
   - Water
   - UI
   - 

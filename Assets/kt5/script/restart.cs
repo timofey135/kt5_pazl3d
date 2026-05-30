@@ -1,21 +1,33 @@
 ﻿using UnityEngine;
-using UnityEngine.UI;
-using UnityEngine.SceneManagement;
 
-public class SceneRestarter : MonoBehaviour
+[RequireComponent(typeof(AudioSource))]
+public class MusicPlayer : MonoBehaviour
 {
-    [SerializeField] private Button restartButton;
+    // Статическая ссылка на экземпляр
+    public static MusicPlayer Instance { get; private set; }
 
-    private void Start()
+    private AudioSource audioSource;
+
+    private void Awake()
     {
-        if (restartButton != null)
+        // Реализация синглтона
+        if (Instance != null && Instance != this)
         {
-            restartButton.onClick.AddListener(RestartCurrentScene);
+            Destroy(this.gameObject); // Уничтожить дубликат
+            return;
         }
+
+        Instance = this;
+        audioSource = GetComponent<AudioSource>();
+
+        // Сохранять объект при переключении сцен
+        DontDestroyOnLoad(this.gameObject);
     }
 
-    private void RestartCurrentScene()
+    // Метод для управления звуком из других скриптов
+    public void PlayMusic()
     {
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        if (!audioSource.isPlaying)
+            audioSource.Play();
     }
 }
